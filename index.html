@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuChip — Designing Advanced Ultra-Low-Power Intelligence</title>
+<meta name="description" content="NeuChip designs scalable neuromorphic and AI hardware systems. From ultra-low-power edge devices to large-scale platforms, we turn brain-inspired computing into robust, hardware-ready solutions.">
+<meta property="og:title" content="NeuChip — Designing Advanced Ultra-Low-Power Intelligence">
+<meta property="og:description" content="NeuChip designs scalable neuromorphic and AI hardware systems.">
+<meta property="og:image" content="neuchip_logo_full.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.neuchip.nl/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1c2b3a;
+  --navy-deep:#14202c;
+  --teal:#4fc4bd;
+  --teal-dark:#2e9a94;
+  --cream:#fbf5ec;
+  --cream-dark:#f3ead9;
+  --ink:#2a3644;
+  --muted:#5b6b7c;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(20,32,44,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Sora',sans-serif;color:var(--navy);line-height:1.2}
+img{max-width:100%;display:block}
+a{color:var(--teal-dark);text-decoration:none}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ── Nav ── */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(251,245,236,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(28,43,58,.08);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 4px 20px rgba(20,32,44,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Sora',sans-serif;font-weight:700;font-size:1.35rem;color:var(--navy)}
+.brand img{height:42px;width:auto}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{color:var(--navy);font-weight:500;font-size:.95rem;transition:color .2s}
+.nav-links a:hover{color:var(--teal-dark)}
+.nav-cta{background:var(--navy);color:var(--cream) !important;padding:10px 22px;border-radius:999px;transition:background .2s}
+.nav-cta:hover{background:var(--teal-dark);color:#fff !important}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:24px;height:2.5px;background:var(--navy);margin:5px 0;border-radius:2px;transition:.3s}
+
+/* ── Hero ── */
+.hero{padding:170px 0 90px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-dark);background:rgba(79,196,189,.12);border:1px solid rgba(79,196,189,.35);padding:6px 16px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(2.1rem,4.5vw,3.4rem);margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--teal-dark)}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:34px}
+.btn-row{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:600;font-size:1rem;transition:transform .2s, box-shadow .2s, background .2s}
+.btn-primary{background:var(--navy);color:var(--cream)}
+.btn-primary:hover{background:var(--teal-dark);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(46,154,148,.3)}
+.btn-ghost{border:2px solid var(--navy);color:var(--navy)}
+.btn-ghost:hover{background:var(--navy);color:var(--cream);transform:translateY(-2px)}
+.hero-art{position:relative;display:flex;justify-content:center}
+.hero-art img{width:min(360px,80%);filter:drop-shadow(0 24px 40px rgba(20,32,44,.18));animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hero-ring{position:absolute;inset:auto;width:480px;height:480px;border-radius:50%;border:1.5px dashed rgba(79,196,189,.4);top:50%;left:50%;transform:translate(-50%,-50%);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+/* ── Sections ── */
+section{padding:90px 0}
+.section-head{max-width:640px;margin-bottom:56px}
+.section-head h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:14px 0 16px}
+.section-head p{color:var(--muted);font-size:1.08rem}
+
+/* ── Expertise cards ── */
+#expertise{background:linear-gradient(180deg,var(--cream) 0%,var(--cream-dark) 100%)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--card);border-radius:var(--radius);padding:34px 28px;box-shadow:var(--shadow);border:1px solid rgba(28,43,58,.05);transition:transform .25s, box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(20,32,44,.13)}
+.card .icon{width:52px;height:52px;border-radius:14px;background:rgba(79,196,189,.14);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.card .icon svg{width:26px;height:26px;stroke:var(--teal-dark)}
+.card h3{font-size:1.15rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:.96rem}
+
+/* ── Work / projects ── */
+.work-item{display:grid;grid-template-columns:200px 1fr;gap:32px;background:var(--card);border-radius:var(--radius);padding:38px;box-shadow:var(--shadow);border:1px solid rgba(28,43,58,.05);margin-bottom:26px;transition:transform .25s}
+.work-item:hover{transform:translateY(-4px)}
+.work-tag{font-family:'Sora',sans-serif;font-weight:700;font-size:1.15rem;color:var(--navy)}
+.work-tag small{display:block;font-family:'Inter',sans-serif;font-weight:500;font-size:.8rem;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.1em;margin-top:8px}
+.work-item p{color:var(--muted);font-size:1rem}
+.work-item a.more{font-weight:600;font-size:.92rem;display:inline-block;margin-top:10px}
+.work-item a.more:hover{text-decoration:underline}
+
+/* ── Approach strip ── */
+#approach{background:var(--navy);color:var(--cream)}
+#approach .section-head h2{color:var(--cream)}
+#approach .section-head p{color:rgba(251,245,236,.75)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.step{border:1px solid rgba(251,245,236,.15);border-radius:var(--radius);padding:28px 24px;background:rgba(251,245,236,.04)}
+.step .num{font-family:'Sora',sans-serif;font-size:1.9rem;font-weight:700;color:var(--teal);margin-bottom:12px}
+.step h3{color:var(--cream);font-size:1.05rem;margin-bottom:8px}
+.step p{color:rgba(251,245,236,.7);font-size:.92rem}
+
+/* ── Contact ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+.contact-info h2{font-size:clamp(1.7rem,3vw,2.3rem);margin:14px 0 18px}
+.contact-info p{color:var(--muted);margin-bottom:26px}
+.contact-line{display:flex;align-items:center;gap:14px;margin-bottom:16px;font-weight:500;color:var(--navy)}
+.contact-line svg{width:22px;height:22px;stroke:var(--teal-dark);flex-shrink:0}
+form{background:var(--card);border-radius:var(--radius);padding:38px;box-shadow:var(--shadow);border:1px solid rgba(28,43,58,.05)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-weight:600;font-size:.88rem;color:var(--navy);margin:0 0 7px}
+input,textarea{width:100%;padding:13px 16px;border:1.5px solid rgba(28,43,58,.15);border-radius:12px;font-family:'Inter',sans-serif;font-size:.98rem;background:var(--cream);color:var(--ink);transition:border-color .2s, box-shadow .2s;margin-bottom:20px}
+input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(79,196,189,.18)}
+textarea{resize:vertical;min-height:130px}
+.btn-submit{width:100%;border:none;cursor:pointer;font-family:'Sora',sans-serif;font-size:1.02rem}
+.form-note{font-size:.82rem;color:var(--muted);margin-top:14px;text-align:center}
+#form-status{display:none;margin-top:16px;padding:14px 18px;border-radius:12px;font-weight:500;font-size:.95rem}
+#form-status.ok{display:block;background:rgba(79,196,189,.15);color:var(--teal-dark);border:1px solid rgba(79,196,189,.4)}
+#form-status.err{display:block;background:rgba(200,80,80,.1);color:#a04040;border:1px solid rgba(200,80,80,.3)}
+
+/* ── Footer ── */
+footer{background:var(--navy-deep);color:rgba(251,245,236,.65);padding:44px 0}
+.footer-grid{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-weight:700;color:var(--cream);font-size:1.1rem}
+.footer-brand img{height:34px;background:var(--cream);border-radius:8px;padding:3px}
+footer a{color:rgba(251,245,236,.8)}
+footer a:hover{color:var(--teal)}
+.footer-meta{font-size:.85rem}
+
+/* ── Reveal on scroll ── */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── Responsive ── */
+@media (max-width: 900px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero p{margin-left:auto;margin-right:auto}
+  .btn-row{justify-content:center}
+  .hero-art{margin-top:26px}
+  .hero-ring{width:360px;height:360px}
+  .cards{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .work-item{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width: 640px){
+  .cards{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .nav-links{position:fixed;top:72px;right:0;left:0;background:var(--cream);flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid rgba(28,43,58,.1);transform:translateY(-140%);transition:transform .3s;box-shadow:0 20px 30px rgba(20,32,44,.1)}
+  .nav-links.open{transform:translateY(0)}
+  .hamburger{display:block}
+  section{padding:64px 0}
+  .hero{padding:130px 0 60px}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="container nav">
+    <a href="#top" class="brand"><img src="neuchip_icon.png" alt="NeuChip logo">NeuChip</a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#contact" class="nav-cta">Contact us</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Neuromorphic &amp; AI Hardware</span>
+      <h1>Designing advanced <em>ultra-low-power</em> intelligence</h1>
+      <p>NeuChip designs scalable neuromorphic systems. From ultra-low-power edge devices to large-scale AI platforms, we turn brain-inspired computing into robust, hardware-ready solutions.</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn btn-primary">Start a conversation</a>
+        <a href="#expertise" class="btn btn-ghost">What we do</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-ring"></div>
+      <img src="neuchip_icon.png" alt="NeuChip brain-chip emblem">
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Expertise</span>
+      <h2>Hardware–algorithm co-design, from concept to silicon</h2>
+      <p>We combine hardware–algorithm co-design with system-level architecture expertise to make neuromorphic and AI computing practical, efficient, and scalable for real-world products.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+        <h3>Neuromorphic processors</h3>
+        <p>Design of neuromorphic processors and event-based computing platforms, from ultra-low-power edge devices to scalable multi-core systems.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2.5"/></svg></div>
+        <h3>In-memory computing &amp; accelerators</h3>
+        <p>Custom accelerators for spiking and deep neural networks, exploiting in-memory computing and emerging non-volatile memory technologies.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></svg></div>
+        <h3>LLM &amp; AI inference acceleration</h3>
+        <p>Architecture consulting for ultra-efficient AI inference, from memory-bandwidth analysis to compute-datapath design for large language models.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Benchmarking &amp; design-space exploration</h3>
+        <p>Rigorous benchmarking, design-space exploration, and hardware-aware optimization under realistic power, latency, and area constraints.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l3 3-3 3M13 15h4"/></svg></div>
+        <h3>FPGA, SoC &amp; ASIC prototyping</h3>
+        <p>Prototyping across FPGA, SoC, and ASIC flows, with clear guidance on prototype-to-product pathways.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Technology strategy &amp; advisory</h3>
+        <p>Independent expert advice on neuromorphic and AI-hardware technology for industry, R&amp;D consortia, and policy institutions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Selected work</span>
+      <h2>Projects &amp; collaborations</h2>
+      <p>NeuChip participates in collaborative R&amp;D projects and industry partnerships around neuromorphic computing, embedded AI, and advanced semiconductor technologies.</p>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="work-tag">NeAIxt<small>EU Chips JU project</small></div>
+      <div>
+        <p>NeuChip is a partner in NeAIxt, a €95M European Chips Joint Undertaking initiative for next-generation edge AI. We develop an open-source RISC-V-based neuromorphic processor architecture with on-chip learning and emerging non-volatile memories, collaborating with partners such as imec and Innatera on hardware–algorithm co-optimization, security, and benchmarking.</p>
+        <a class="more" href="https://neaixt.eu/" target="_blank" rel="noopener">Visit the NeAIxt project →</a>
+      </div>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="work-tag">Euclyd<small>LLM acceleration consulting</small></div>
+      <div>
+        <p>Consulting for Euclyd, a European semiconductor startup building ultra-efficient silicon for large-scale AI inference. NeuChip contributed architecture consulting on LLM inference acceleration, covering memory-bandwidth analysis and hardware-efficiency trade-offs for foundation-model workloads.</p>
+        <a class="more" href="https://euclyd.ai/" target="_blank" rel="noopener">Visit Euclyd →</a>
+      </div>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="work-tag">European Parliament<small>Neuromorphic technology study</small></div>
+      <div>
+        <p>Expert consulting for Ecorys on a study for the European Parliament's Committee on Industry, Research and Energy (ITRE) on the potential of neuromorphic computing, providing independent technical expertise on the technology landscape, applications, and strategic outlook for Europe.</p>
+        <a class="more" href="https://www.ecorys.com/" target="_blank" rel="noopener">About Ecorys →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" style="background:rgba(79,196,189,.15);border-color:rgba(79,196,189,.4)">How we work</span>
+      <h2>From requirements to hardware-ready solutions</h2>
+      <p>Power, latency, and scalability decide whether embedded AI succeeds in the real world. Our process keeps those constraints central from day one.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">01</div><h3>Understand</h3><p>Application requirements, workloads, and system constraints, captured with realistic targets.</p></div>
+      <div class="step reveal"><div class="num">02</div><h3>Explore</h3><p>Design-space exploration and benchmarking to identify the best architecture candidates.</p></div>
+      <div class="step reveal"><div class="num">03</div><h3>Co-design</h3><p>Joint hardware–algorithm optimization and mapping onto the selected platform.</p></div>
+      <div class="step reveal"><div class="num">04</div><h3>Deliver</h3><p>Prototypes on FPGA, SoC, or ASIC flows, with a clear pathway from prototype to product.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Let's build efficient intelligence together</h2>
+      <p>Whether you are exploring neuromorphic technology, need an independent expert view, or want a partner for your next R&amp;D project, we would like to hear from you.</p>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <a href="mailto:info@neuchip.nl">info@neuchip.nl</a>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        <a href="https://www.linkedin.com/company/neuchip/" target="_blank" rel="noopener">linkedin.com/company/neuchip</a>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>The Netherlands</span>
+      </div>
+    </div>
+    <form id="contactForm" class="reveal" action="https://formsubmit.co/ajax/amir@neuchip.nl" method="POST">
+      <input type="hidden" name="_subject" value="New message via neuchip.nl">
+      <input type="text" name="_honey" style="display:none">
+      <div class="form-row">
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@company.com" required>
+        </div>
+      </div>
+      <label for="organization">Organization <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <input type="text" id="organization" name="organization" placeholder="Company or institution">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="Tell us about your project or question…" required></textarea>
+      <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">Send message</button>
+      <div id="form-status"></div>
+      <p class="form-note">Your details are used only to respond to your inquiry and are never shared with third parties.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-brand"><img src="neuchip_icon.png" alt="">NeuChip</div>
+    <div class="footer-meta">
+      <a href="mailto:info@neuchip.nl">info@neuchip.nl</a> &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/company/neuchip/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp;
+      KvK 97017418
+    </div>
+    <div class="footer-meta">© <span id="year"></span> NeuChip. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Header shadow on scroll
+const hdr = document.querySelector('header');
+window.addEventListener('scroll', () => hdr.classList.toggle('scrolled', window.scrollY > 10));
+
+// Mobile menu
+const burger = document.getElementById('hamburger');
+const links = document.getElementById('navLinks');
+burger.addEventListener('click', () => links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+// Reveal on scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Contact form (FormSubmit AJAX)
+const form = document.getElementById('contactForm');
+const status = document.getElementById('form-status');
+const submitBtn = document.getElementById('submitBtn');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending…';
+  status.className = '';
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      status.textContent = 'Thank you! Your message has been sent. We will get back to you soon.';
+      status.className = 'ok';
+      form.reset();
+    } else { throw new Error(); }
+  } catch {
+    status.innerHTML = 'Something went wrong. Please email us directly at <a href="mailto:info@neuchip.nl">info@neuchip.nl</a>.';
+    status.className = 'err';
+  }
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Send message';
+});
+</script>
+</body>
+</html>
